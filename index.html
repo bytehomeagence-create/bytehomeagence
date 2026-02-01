@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Byte Home Agence — Sites que geram clientes no WhatsApp</title>
+  <meta name="description" content="A Byte Home Agence cria sites (landing pages) que geram pedidos no WhatsApp. Entrega rápida, tudo 100% online." />
+  <meta name="theme-color" content="#0a1220" />
+
+  <style>
+    :root{
+      --bg:#0a1220;
+      --card:#0f1b33;
+      --muted:#9fb0c9;
+      --text:#eef4ff;
+      --brand:#2f7dff;
+      --brand2:#6aa7ff;
+      --ok:#22c55e;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial; background:
+      radial-gradient(1200px 700px at 20% 0%, rgba(47,125,255,.22), transparent 55%),
+      radial-gradient(900px 600px at 90% 10%, rgba(106,167,255,.16), transparent 60%),
+      var(--bg); color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      background:rgba(10,18,32,.74);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brandBox{display:flex; align-items:center; gap:12px}
+    .logoMark{
+      width:40px; height:40px; border-radius:14px;
+      background:linear-gradient(135deg, rgba(47,125,255,.95), rgba(106,167,255,.75));
+      display:grid; place-items:center;
+      box-shadow: 0 10px 30px rgba(47,125,255,.25);
+      position:relative; overflow:hidden;
+    }
+    .logoMark:before{
+      content:"";
+      position:absolute; inset:-30%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.25), transparent 55%);
+      transform: rotate(20deg);
+    }
+    .logoMark span{
+      position:relative;
+      font-weight:950; font-size:18px;
+      color:#07101f;
+      background:rgba(255,255,255,.92);
+      padding:6px 10px;
+      border-radius:10px;
+    }
+    .brandText b{display:block; font-size:14px; letter-spacing:.4px}
+    .brandText small{display:block; color:var(--muted); font-weight:800; letter-spacing:.9px}
+
+    nav{display:flex; gap:10px; flex-wrap:wrap}
+    nav a{color:var(--muted); font-weight:700; font-size:14px; padding:10px 10px; border-radius:12px}
+    nav a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+
+    /* Buttons */
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; padding:12px 14px; border-radius:14px;
+      font-weight:900; border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      cursor:pointer;
+      transition: transform .08s ease, filter .12s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .btn:hover{background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.16)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#07101f;
+      border-color:transparent;
+      box-shadow: 0 14px 40px rgba(47,125,255,.25);
+    }
+    .btn.primary:hover{filter:brightness(1.06)}
+    .btn.slim{padding:10px 12px; border-radius:12px; font-weight:900; font-size:14px}
+
+    /* Hero */
+    .hero{padding:58px 0 26px}
+    .gridHero{display:grid; gap:22px; align-items:center; grid-template-columns: 1.22fr .78fr}
+    @media (max-width: 920px){ .gridHero{grid-template-columns:1fr} }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      padding:8px 12px; border-radius:999px;
+      font-weight:800; font-size:13px;
+      width:fit-content;
+    }
+    h1{font-size:44px; line-height:1.06; margin:14px 0 12px; letter-spacing:-.7px}
+    @media (max-width: 520px){ h1{font-size:34px} }
+    .lead{color:var(--muted); font-size:16px; line-height:1.6; max-width:60ch}
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px}
+    .miniRow{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px; color:var(--muted); font-weight:800; font-size:13px}
+    .miniRow span{display:inline-flex; align-items:center; gap:8px}
+    .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--ok); box-shadow:0 0 0 4px rgba(34,197,94,.14);
+    }
+
+    /* Cards */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .heroCard{padding:18px}
+    .statGrid{display:grid; gap:12px; grid-template-columns:1fr 1fr}
+    .stat{padding:14px; border-radius:16px; background:rgba(10,18,32,.55); border:1px solid rgba(255,255,255,.08)}
+    .stat b{display:block; font-size:18px}
+    .stat small{color:var(--muted); font-weight:800}
+    .mock{
+      margin-top:14px;
+      padding:14px;
+      border-radius:16px;
+      background:rgba(10,18,32,.55);
+      border:1px dashed rgba(255,255,255,.14);
+      color:var(--muted);
+      font-weight:800;
+      font-size:13px;
+      line-height:1.55;
+    }
+
+    section{padding:34px 0}
+    .sectionTitle{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px}
+    .sectionTitle h2{margin:0; font-size:26px; letter-spacing:-.3px}
+    .sectionTitle p{margin:0; color:var(--muted); font-weight:800}
+
+    .cards3{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    @media (max-width: 920px){ .cards3{grid-template-columns:1fr} }
+    .feature{padding:18px}
+    .feature h3{margin:8px 0 8px; font-size:18px}
+    .feature p{margin:0; color:var(--muted); line-height:1.6; font-weight:700}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-weight:950; font-size:12px;
+      color:#07101f;
+      background:rgba(255,255,255,.92);
+      padding:6px 10px; border-radius:999px;
+      width:fit-content;
+    }
+
+    .proof{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    @media (max-width: 920px){ .proof{grid-template-columns:1fr} }
+    .proofBox{padding:18px}
+    .proofBox b{display:block; font-size:16px}
+    .proofBox p{margin:8px 0 0; color:var(--muted); line-height:1.6; font-weight:750}
+
+    .portfolio{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    @media (max-width: 920px){ .portfolio{grid-template-columns:1fr} }
+    .shot{padding:14px}
+    .thumb{
+      height:148px; border-radius:16px;
+      background:linear-gradient(135deg, rgba(47,125,255,.30), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(255,255,255,.90);
+      font-weight:950; letter-spacing:.6px;
+      text-transform:uppercase;
+    }
+    .shot b{display:block; margin-top:10px}
+    .shot small{color:var(--muted); font-weight:800}
+
+    .priceGrid{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    @media (max-width: 920px){ .priceGrid{grid-template-columns:1fr} }
+    .price{padding:18px; position:relative; overflow:hidden}
+    .price.popular{border-color:rgba(47,125,255,.38)}
+    .ribbon{
+      position:absolute; top:14px; right:-42px;
+      transform: rotate(35deg);
+      background:linear-gradient(135deg, var(--brand), var(--brand2));
+      color:#07101f;
+      font-weight:950;
+      padding:8px 60px;
+      font-size:12px;
+      letter-spacing:.5px;
+    }
+    .price h3{margin:0 0 4px}
+    .price .desc{margin:0 0 12px; color:var(--muted); font-weight:800}
+    .money{font-size:32px; font-weight:950; margin:10px 0 14px; letter-spacing:-.6px}
+    .list{margin:0; padding:0; list-style:none; display:grid; gap:10px; color:var(--muted); font-weight:800}
+    .list li{display:flex; gap:10px; align-items:flex-start; line-height:1.45}
+    .check{
+      width:18px; height:18px; border-radius:6px;
+      background:rgba(34,197,94,.18);
+      border:1px solid rgba(34,197,94,.25);
+      display:grid; place-items:center;
+      color:#b8ffcf; font-weight:950; flex:0 0 auto;
+    }
+
+    .faq{display:grid; gap:12px}
+    details{
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(255,255,255,.06);
+      padding:14px 14px;
+    }
+    summary{cursor:pointer; font-weight:950}
+    details p{margin:10px 0 0; color:var(--muted); font-weight:800; line-height:1.6}
+
+    .note{
+      margin-top:12px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px dashed rgba(255,255,255,.14);
+      color:var(--muted);
+      font-weight:800;
+      background:rgba(10,18,32,.50);
+    }
+
+    .footer{
+      padding:26px 0 40px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      font-weight:800;
+      font-size:13px;
+    }
+    .footer .wrap{display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap}
+    .footer a{color:var(--text); opacity:.92}
+    .footer a:hover{opacity:1}
+
+    /* WhatsApp floating */
+    .waFloat{
+      position:fixed; right:16px; bottom:16px; z-index:60;
+      display:flex; align-items:center; gap:10px;
+      padding:12px 14px; border-radius:999px;
+      background:rgba(34,197,94,.16);
+      border:1px solid rgba(34,197,94,.30);
+      box-shadow: 0 18px 50px rgba(0,0,0,.38);
+      backdrop-filter: blur(8px);
+    }
+    .waIcon{
+      width:34px;height:34px;border-radius:999px;
+      background:rgba(34,197,94,.22);
+      display:grid; place-items:center;
+      font-weight:950;
+      color:#b8ffcf;
+      border:1px solid rgba(34,197,94,.28);
+    }
+    .waFloat b{display:block; font-size:13px}
+    .waFloat small{display:block; font-size:12px; color:var(--muted); margin-top:1px}
+    .hideMobile{display:inline}
+    @media (max-width:520px){ .hideMobile{display:none} }
+  </style>
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brandBox" aria-label="Byte Home Agence">
+        <div class="logoMark" title="Byte Home Agence"><span>B</span></div>
+        <div class="brandText">
+          <b>BYTE HOME</b>
+          <small>AGENCE</small>
+        </div>
+      </div>
+
+      <nav aria-label="Navegação">
+        <a href="#como">Como funciona</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#planos">Planos</a>
+        <a href="#contato">Orçamento</a>
+      </nav>
+
+      <a class="btn primary slim" id="btnTopo" href="#contato">Pedir orçamento</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="wrap hero" id="inicio">
+    <div class="gridHero">
+      <div>
+        <div class="chip">⚡ Landing que vende • 📲 WhatsApp tocando • ✅ Tudo online</div>
+
+        <h1>Eu crio seu site pra <span style="color:var(--brand2)">gerar pedidos no WhatsApp</span> — rápido.</h1>
+
+        <p class="lead">
+          Se você é <b>prestador de serviço</b> (ar-condicionado, elétrica, estética, limpeza, dedetização, oficina, etc),
+          você não precisa de “um site bonito”. Você precisa de um site que <b>faça a pessoa pedir orçamento</b>.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" id="btnHero" href="#contato">Quero meu site em 72h</a>
+          <a class="btn" id="btnDiagHero" href="#contato">Quero diagnóstico grátis</a>
+        </div>
+
+        <div class="miniRow">
+          <span><span class="dot"></span> 100% online (Brasil todo)</span>
+          <span>🛠️ suporte após entrega</span>
+          <span>🔒 simples e direto</span>
+        </div>
+
+        <div class="note">
+          🎯 Você me manda 5 coisas (nome, serviços, WhatsApp, cidade, fotos) e eu entrego uma landing pronta pra vender.
+        </div>
+      </div>
+
+      <aside class="card heroCard">
+        <div class="statGrid">
+          <div class="stat">
+            <b>72h</b>
+            <small>pra entregar Start</small>
+          </div>
+          <div class="stat">
+            <b>Mobile</b>
+            <small>perfeito no celular</small>
+          </div>
+          <div class="stat">
+            <b>CTA forte</b>
+            <small>WhatsApp em destaque</small>
+          </div>
+          <div class="stat">
+            <b>Base SEO</b>
+            <small>pronto pro Google</small>
+          </div>
+        </div>
+
+        <div class="mock">
+          ✅ Página rápida e leve<br/>
+          ✅ Texto já pensado pra conversão<br/>
+          ✅ Botões de orçamento em todo lugar<br/>
+          ✅ Visual de empresa séria
+        </div>
+
+        <div class="ctaRow" style="margin-top:14px">
+          <a class="btn primary" id="btnHero2" href="#contato">Falar agora</a>
+          <a class="btn" href="#planos">Ver preços</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Como funciona</h2>
+        <p>pra você não se perder</p>
+      </div>
+
+      <div class="proof">
+        <div class="card proofBox">
+          <b>1) Diagnóstico grátis (5 min)</b>
+          <p>Você me manda seu Instagram/WhatsApp e eu te digo <b>3 ajustes</b> que aumentam pedidos imediatamente.</p>
+        </div>
+        <div class="card proofBox">
+          <b>2) Você envia o conteúdo</b>
+          <p>Nome do negócio, lista de serviços, cidade/área atendida e fotos (se não tiver, eu coloco provisórias).</p>
+        </div>
+        <div class="card proofBox">
+          <b>3) Eu monto a landing e te mando o link</b>
+          <p>Você aprova, eu ajusto 1x e pronto. A página fica <b>perfeita no celular</b> e com WhatsApp em destaque.</p>
+        </div>
+        <div class="card proofBox">
+          <b>4) Você começa a divulgar</b>
+          <p>Coloca o link na bio e manda no direct. O site vira sua “base” profissional pra fechar mais rápido.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        💳 Forma de trabalho: <b>50% pra iniciar</b> e 50% na entrega. Assim você tem prioridade e eu entrego no prazo.
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Serviços</h2>
+        <p>o que dá retorno mais rápido</p>
+      </div>
+
+      <div class="cards3">
+        <div class="card feature">
+          <div class="tag">🔥 MAIS VENDIDO</div>
+          <h3>Landing 1 página (conversão)</h3>
+          <p>Feita para o cliente clicar e pedir orçamento. Ideal pra prestador de serviço e negócio local.</p>
+        </div>
+
+        <div class="card feature">
+          <div class="tag">⚡ Profissional</div>
+          <h3>Site institucional (4 páginas)</h3>
+          <p>Pra quem precisa de mais credibilidade: Home, Serviços, Sobre e Contato.</p>
+        </div>
+
+        <div class="card feature">
+          <div class="tag">🧩 Suporte</div>
+          <h3>Manutenção (opcional)</h3>
+          <p>Pequenas alterações, melhorias e suporte pra você nunca ficar travado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFÓLIO (DEMONSTRAÇÕES) -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Exemplos (demonstrações)</h2>
+        <p>vou substituir por cases reais conforme você fechar</p>
+      </div>
+
+      <div class="portfolio">
+        <div class="card shot">
+          <div class="thumb">SERVIÇO</div>
+          <b>Ar-condicionado / Refrigeração</b>
+          <small>Orçamento rápido • WhatsApp fixo</small>
+        </div>
+        <div class="card shot">
+          <div class="thumb">BELEZA</div>
+          <b>Estética / Cílios / Salão</b>
+          <small>Agendamento • prova social</small>
+        </div>
+        <div class="card shot">
+          <div class="thumb">LOCAL</div>
+          <b>Oficina / Serviço local</b>
+          <small>Localização • serviços • contato</small>
+        </div>
+      </div>
+
+      <div class="note">
+        ✅ Quando você quiser, eu crio 2 “demos” completas e coloco links aqui (sem você mexer em nada).
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANOS -->
+  <section id="planos">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Planos</h2>
+        <p>pra fechar hoje</p>
+      </div>
+
+      <div class="priceGrid">
+        <div class="card price">
+          <h3>Start</h3>
+          <p class="desc">Pra começar rápido</p>
+          <div class="money">R$ 497</div>
+          <ul class="list">
+            <li><span class="check">✓</span> Landing (1 página)</li>
+            <li><span class="check">✓</span> WhatsApp + CTA forte</li>
+            <li><span class="check">✓</span> Responsivo (celular)</li>
+            <li><span class="check">✓</span> Entrega em até 72h</li>
+            <li><span class="check">✓</span> 1 ajuste incluído</li>
+          </ul>
+          <div class="ctaRow" style="margin-top:14px">
+            <a class="btn primary" data-plan="Start" href="#contato">Quero o Start</a>
+          </div>
+        </div>
+
+        <div class="card price popular">
+          <div class="ribbon">MAIS VENDIDO</div>
+          <h3>Pro</h3>
+          <p class="desc">Pra parecer empresa grande</p>
+          <div class="money">R$ 997</div>
+          <ul class="list">
+            <li><span class="check">✓</span> Site 4 páginas</li>
+            <li><span class="check">✓</span> Home • Serviços • Sobre • Contato</li>
+            <li><span class="check">✓</span> Estrutura para SEO</li>
+            <li><span class="check">✓</span> Formulário + WhatsApp</li>
+            <li><span class="check">✓</span> 2 ajustes incluídos</li>
+          </ul>
+          <div class="ctaRow" style="margin-top:14px">
+            <a class="btn primary" data-plan="Pro" href="#contato">Quero o Pro</a>
+          </div>
+        </div>
+
+        <div class="card price">
+          <h3>Pro + Suporte</h3>
+          <p class="desc">Pra você não travar</p>
+          <div class="money">R$ 997 + mensal</div>
+          <ul class="list">
+            <li><span class="check">✓</span> Tudo do Pro</li>
+            <li><span class="check">✓</span> Manutenção mensal</li>
+            <li><span class="check">✓</span> Melhorias contínuas</li>
+            <li><span class="check">✓</span> Suporte WhatsApp</li>
+            <li><span class="check">✓</span> Ajustes recorrentes</li>
+          </ul>
+          <div class="ctaRow" style="margin-top:14px">
+            <a class="btn primary" data-plan="Pro+Suporte" href="#contato">Quero suporte</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        📌 Se você está no aperto: comece pelo <b>Start</b>. Ele é o mais rápido de entregar e o mais fácil de vender.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Orçamento rápido</h2>
+        <p>clicou → conversou → fechou</p>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <p style="margin:0 0 12px; color:var(--muted); font-weight:800; line-height:1.65">
+          Clique no WhatsApp e me diga: <b>seu tipo de serviço</b>, <b>sua cidade</b> e se quer <b>Start</b> ou <b>Pro</b>.
+          Se você não souber, eu te indico o melhor.
+        </p>
+
+        <div class="ctaRow">
+          <a class="btn primary" id="btnWhats" href="#">Abrir WhatsApp agora</a>
+          <a class="btn" id="btnInstagram" href="#" target="_blank" rel="noopener">Ver Instagram</a>
+        </div>
+
+        <div class="note" style="margin-top:14px">
+          ✅ Atendimento 100% online • ✅ Resposta rápida • ✅ Processo simples
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>FAQ</h2>
+        <p>pra eliminar objeção</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Eu preciso ter domínio e hospedagem?</summary>
+          <p>Não. Você pode começar com um link simples grátis. Depois, se quiser domínio (ex.: seusite.com.br), eu te ajudo a configurar.</p>
+        </details>
+
+        <details>
+          <summary>O que você precisa de mim pra começar?</summary>
+          <p>Nome do negócio, lista de serviços, WhatsApp, cidade/área atendida e fotos. Se não tiver fotos, usamos imagens provisórias.</p>
+        </details>
+
+        <details>
+          <summary>Em quanto tempo fica pronto?</summary>
+          <p>O plano Start fica pronto em até 72h (normalmente antes). O Pro depende do conteúdo, mas costuma ser rápido.</p>
+        </details>
+
+        <details>
+          <summary>Isso funciona pra prestador de serviço?</summary>
+          <p>Sim — é o tipo de negócio que mais fecha rápido, porque o cliente quer orçamento imediato no WhatsApp.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <b style="color:var(--text)">Byte Home Agence</b><br/>
+        <span>Sites que geram clientes no WhatsApp</span>
+      </div>
+      <div>
+        <span>Instagram: <a id="igFooter" href="#" target="_blank" rel="noopener">@bytehomeagence</a></span><br/>
+        <span>© <span id="year"></span> Byte Home Agence</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating -->
+  <a class="waFloat" id="waFloat" href="#" aria-label="Abrir WhatsApp">
+    <div class="waIcon">WA</div>
+    <div>
+      <b>Orçamento <span class="hideMobile">no WhatsApp</span></b>
+      <small>resposta rápida</small>
+    </div>
+  </a>
+
+  <script>
+    // =========================
+    // CONFIGURAÇÕES (JÁ PRONTAS)
+    // =========================
+    const WHATS_NUMBER = "5584996991799"; // 84 99699-1799
+    const INSTAGRAM = "https://www.instagram.com/bytehomeagence";
+
+    // Mensagens (psicológicas e diretas)
+    const msgBase =
+      "Olá! Vim pelo site da Byte Home Agence. Quero um site para meu serviço. Pode me passar valores e prazo?";
+
+    const msgDiagnostico =
+      "Olá! Quero o diagnóstico grátis (5 min). Vou te mandar meu Instagram/WhatsApp e você me diz 3 ajustes pra eu receber mais pedidos.";
+
+    function waLink(message){
+      const text = encodeURIComponent(message);
+      return `https://wa.me/${WHATS_NUMBER}?text=${text}`;
+    }
+
+    // Links principais
+    document.getElementById("btnWhats").href = waLink(msgBase);
+    document.getElementById("waFloat").href = waLink(msgBase);
+    document.getElementById("btnInstagram").href = INSTAGRAM;
+    document.getElementById("igFooter").href = INSTAGRAM;
+
+    // Botões do hero
+    document.getElementById("btnHero2").href = waLink(msgBase);
+    document.getElementById("btnDiagHero").href = waLink(msgDiagnostico);
+
+    // Botões dos planos (já abrem WhatsApp com o plano escolhido)
+    document.querySelectorAll("[data-plan]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const plan = btn.getAttribute("data-plan");
+        const msg =
+          `Olá! Quero o plano ${plan} da Byte Home Agence. ` +
+          "Meu serviço é: _____. Minha cidade é: _____. Pode me dizer os próximos passos?";
+        btn.setAttribute("href", waLink(msg));
+      });
+    });
+
+    // Ano
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click", (e)=>{
+        const id = a.getAttribute("href");
+        if(!id || id === "#") return;
+        const el = document.querySelector(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:"smooth", block:"start"});
+          history.pushState(null, "", id);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
